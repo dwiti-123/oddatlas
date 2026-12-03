@@ -53,6 +53,7 @@ export default async function PlacePage({params}:Props) {
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',item:siteUrl+'/'},{name:category.title,item:`${siteUrl}/category/${category.slug}`},{name:p.name,item:`${siteUrl}/places/${p.slug}`}].map((item,index)=>({'@type':'ListItem',position:index+1,...item}))};
  const related=relatedPlaces(p);
  const curatedPath=p.country==='India'?'/destinations/india-unusual-places':p.category==='ghost'?'/lists/real-ghost-towns-you-can-visit':p.stay&&p.category==='stays'?'/lists/most-unusual-hotels-in-the-world':null;
+ const historyFirst=p.slug==='dhanushkodi';
  const planId=p.slug==='hashima'?'plan-hashima':'plan-visit';
  const guide=history?.guide??({
   kayakoy:{href:'/blog/how-to-visit-kayakoy-from-fethiye',label:'How to visit Kayaköy from Fethiye'},
@@ -78,12 +79,12 @@ export default async function PlacePage({params}:Props) {
     <p>{openingHistory?.answer??p.story}</p>
     {openingHistory&&<p className="source-context">{p.slug==='hashima'?'History answer checked 15 November 2026. ':''}Sources: {openingHistory.sources.map((source,index)=><span key={source.url}>{index>0?' · ':''}<a href={source.url}>{source.label}</a></span>)}</p>}
     {p.slug==='hashima'&&<p>{p.story}</p>}</section>
-   {guide&&<section className="guide-teaser place-guide-teaser" aria-labelledby="place-guide-heading"><div><p className="eyebrow">Plan the journey</p><h2 id="place-guide-heading">Planning a visit to {p.name}?</h2></div><div><p>{p.stay?'Check the practical stay details, timing and operator arrangements before booking.':'Check the route, timing and access details before you go.'}</p><Link className="text-link" href={guide.href}>{guide.label} ↗</Link></div></section>}
+   {guide&&<section id={historyFirst?planId:undefined} className="guide-teaser place-guide-teaser" aria-labelledby="place-guide-heading"><div><p className="eyebrow">Plan the journey</p><h2 id="place-guide-heading">Planning a visit to {p.name}?</h2></div><div><p>{p.stay?'Check the practical stay details, timing and operator arrangements before booking.':historyFirst?'Use the trip guide for directions from Rameswaram and help choosing between the ruins, lighthouse and Arichalmunai.':'Check the route, timing and access details before you go.'}</p><Link className="text-link" href={guide.href}>{guide.label} ↗</Link></div></section>}
    {curatedPath&&<p><Link className="text-link" href={curatedPath}>{p.country==='India'?'Explore three unusual places in India':p.category==='ghost'?'Compare five ghost towns and their histories':'Compare five unusual stays'} ↗</Link></p>}
    {p.longStory&&<FullStory story={p.longStory} sources={p.sources} context={history&&p.slug!=='hashima'?<div className={styles.historyContext}><h3>{history.question}</h3><p>{history.answer}</p><p className="source-context">Sources: {history.sources.map((source,index)=><span key={source.url}>{index>0?' · ':''}<a href={source.url}>{source.label}</a></span>)}</p></div>:undefined}/>}
    <PlaceDistinctiveFacts slug={p.slug}/>
-   <div className={styles.plan}>{p.slug==='hashima'?<HashimaFieldGuide/>:<PlaceTripGuide place={p} questions={seo}/>}</div>
-   <PlaceContext slug={p.slug}/>
+   {!historyFirst&&<div className={styles.plan}>{p.slug==='hashima'?<HashimaFieldGuide/>:<PlaceTripGuide place={p} questions={seo}/>}</div>}
+   {!historyFirst&&<PlaceContext slug={p.slug}/>}
    <section><h2>What is at {p.name} today?</h2><p>{p.slug==='hashima'?p.today.replace('Parts of the island are open through organised tours.', 'Organised visits use designated paths when island landing is permitted.'):p.today}</p></section>
    <LocationMap place={p}/>
    <section className="related-discovery"><h2>Where else could you explore?</h2>{related.length>0&&<><p>{p.category==='mystery'?'Compare other places where documented history and local legends meet.':p.category==='stays'?'Compare unusual stays through their settings and the journeys involved.':'Explore how different histories left these settlements changed.'}</p><ul className="related-place-links">{related.map(entry=><li key={entry.slug}><Link className="text-link" href={`/places/${entry.slug}`}>{entry.name}, {entry.country}</Link></li>)}</ul></>}<Link className="text-link" href={`/category/${category.slug}`}>Explore {category.title.toLowerCase()}</Link><br/><Link className="text-link" href="/tools/random-weird-place">Find a random weird place</Link>{p.category==='mystery'&&<p><Link className="text-link" href="/guides/haunted-places">Read our haunted & mysterious places guide</Link></p>}</section>

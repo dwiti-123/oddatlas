@@ -582,3 +582,8 @@ Release validation — 29 October: Kuldhara feature bb795ae was pushed and merge
 
 ## Kuldhara and Dhanushkodi story openings — 26 November 2026
 - Reused the short-story section to answer the Search Console history questions in visible text. Kept the existing full stories, page titles, URLs and styling.
+
+## Dhanushkodi history search edit — 3 December 2026
+- Separated history and trip-planning intent. Aligned the story headline and metadata with the 1964 cyclone, kept the sourced answer before the full story, and replaced duplicate travel panels with the existing guide link.
+- Kept the place and guide URLs, story, map, photography, and save interaction unchanged. The hero visit link still scrolls to the on-page guide teaser.
+- Production build and targeted lint passed. Checked the built page at 390 px and 1440 px, including metadata, canonical, structured data, photo, story expansion, and the link to the unchanged visitor guide.

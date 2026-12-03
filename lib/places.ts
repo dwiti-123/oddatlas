@@ -282,7 +282,6 @@ export const searchDetails: Record<string, {title:string; description:string; re
   reviewed:'2026-10-13',
   questions:[
    {question:'Where is Dhanushkodi?',answer:'Dhanushkodi is at the southern tip of Rameswaram island in Tamil Nadu, India. The district visitor guide places it about 18 kilometres from Rameswaram.',source:'https://ramanathapuram.nic.in/tourist-place/dhanushkodi/'},
-   {question:'Why is Dhanushkodi called a ghost town?',answer:'The old settlement was devastated by the 1964 cyclone. Its ruins explain the ghost-town description; this does not mean nobody lives or works in the surrounding area.',source:'https://ramanathapuram.nic.in/tourist-place/dhanushkodi/'},
    {question:'How do you reach Dhanushkodi?',answer:'The district guide describes road access from Rameswaram. Use Rameswaram as a planning base and confirm local road, weather and access conditions before setting out.',source:'https://ramanathapuram.nic.in/tourist-place/dhanushkodi/'}
   ]
  }
