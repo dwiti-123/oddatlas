@@ -352,3 +352,6 @@ Original arithmetic and user-entered estimates; no external prices, exchange rat
 
 ## Kuldhara and Dhanushkodi story openings — 26 November 2026
 - Surfaced existing cited evidence in the opening text: Rajasthan Tourism and the linked Current Science debate for Kuldhara, and the Ramanathapuram district visitor page and the Directorate General of Lighthouses for Dhanushkodi.
+
+## Dhanushkodi history search edit — 3 December 2026
+- Reused the [district's Dhanushkodi entry](https://ramanathapuram.nic.in/tourist-place/dhanushkodi/), the [Directorate of Lighthouses entry](https://dgll.nic.in/DGLL-light-house-location/about-chennai/dhanushkodi-lighthouse) and the [Southern Railway heritage guide](https://sr.indianrailways.gov.in/cris/uploads/files/1683617600181-MADURAI%20WORTH%20SEEING%20PLACES%20BOOK%202022.pdf) for cyclone history, the church ruins and the railway. Trip logistics remain in the existing visiting guide; no new fare or access claims were made.
