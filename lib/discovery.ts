@@ -12,7 +12,7 @@ export const categoryFor = (place:Place) => directoryCategories.find(c=>c.catego
 export const entriesFor = (slug:string) => places.filter(p=>p.category===findCategory(slug)?.category);
 export const placeImage = (place:Place) => `/images/${place.slug}-${place.country.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${place.imageKind==='illustration'?'concept-illustration':'location-photo'}.webp`;
 const searchCopy:Record<string,{title?:string;description:string}>={
- dhanushkodi:{title:'Dhanushkodi Ghost Town: History, Ruins & Visiting from Rameswaram',description:'Why is Dhanushkodi called a ghost town? Read its 1964 cyclone history, see what survives and plan the road trip from Rameswaram.'},
+ dhanushkodi:{title:'Why Is Dhanushkodi a Ghost Town? The 1964 Cyclone',description:'Learn how the 1964 cyclone devastated Dhanushkodi, what happened to its railway and ferry link, and what remains of the old town today.'},
  hashima:{title:'Why Was Hashima Island Abandoned? History of Gunkanjima',description:'Hashima’s mine closed in January 1974 as Japan shifted from coal to oil. Read why residents left by April, explore the full story and compare visiting options.'},
  'island-of-the-dolls':{title:'Island of the Dolls, Mexico: Xochimilco’s Story & Legends',description:'Why do dolls hang from trees in Xochimilco? Explore the Island of the Dolls’ story, local legends and what to know before visiting from Mexico City.'},
  'deep-sleep':{title:'Deep Sleep, Wales: Inside an Underground Stay',description:'Explore Deep Sleep in Wales: an underground overnight experience reached through a former slate mine, with the journey and operator information explained.'},
@@ -59,9 +59,9 @@ export const shortHistoryAnswers:Partial<Record<string, Pick<(typeof historyAnsw
   sources:historyAnswers.kuldhara.sources,
  },
  dhanushkodi:{
-  question:'Why is Dhanushkodi called a ghost town?',
-  answer:'A cyclone devastated the old settlement of Dhanushkodi in 1964, leaving behind the ruins that gave it the name ghost town. The remains of the church still stand near Rameswaram. The name refers to the former town. People still live and work in the surrounding area.',
-  sources:[{label:'Ramanathapuram District: Dhanushkodi',url:'https://ramanathapuram.nic.in/tourist-place/dhanushkodi/'},{label:'Directorate General of Lighthouses: Dhanushkodi',url:'https://dgll.nic.in/DGLL-light-house-location/about-chennai/dhanushkodi-lighthouse'}],
+  question:'What happened to Dhanushkodi in 1964?',
+  answer:'Dhanushkodi is called a ghost town because a cyclone devastated the old settlement in December 1964. The storm destroyed the railway that linked the town to Rameswaram, and the old town was never rebuilt as it had been. The ruined church still stands. The name refers to the old settlement; people still live and work along the surrounding coast.',
+  sources:[{label:'Ramanathapuram District: Dhanushkodi',url:'https://ramanathapuram.nic.in/tourist-place/dhanushkodi/'},{label:'Directorate General of Lighthouses: Dhanushkodi',url:'https://dgll.nic.in/DGLL-light-house-location/about-chennai/dhanushkodi-lighthouse'},{label:'Southern Railway: Dhanushkodi railway history',url:'https://sr.indianrailways.gov.in/cris/uploads/files/1683617600181-MADURAI%20WORTH%20SEEING%20PLACES%20BOOK%202022.pdf'}],
  },
 };
 
