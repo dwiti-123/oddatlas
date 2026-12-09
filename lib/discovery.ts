@@ -12,7 +12,7 @@ export const categoryFor = (place:Place) => directoryCategories.find(c=>c.catego
 export const entriesFor = (slug:string) => places.filter(p=>p.category===findCategory(slug)?.category);
 export const placeImage = (place:Place) => `/images/${place.slug}-${place.country.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${place.imageKind==='illustration'?'concept-illustration':'location-photo'}.webp`;
 const searchCopy:Record<string,{title?:string;description:string}>={
- dhanushkodi:{title:'Why Is Dhanushkodi a Ghost Town? The 1964 Cyclone',description:'Learn how the 1964 cyclone devastated Dhanushkodi, what happened to its railway and ferry link, and what remains of the old town today.'},
+ dhanushkodi:{title:'Dhanushkodi Ghost Town: The Lost Railway & What Remains',description:'Why is Dhanushkodi called a ghost town? Follow the railway and ferry route to Ceylon, learn what the 1964 cyclone destroyed, and see what visitors can reach from Rameswaram.'},
  hashima:{title:'Why Was Hashima Island Abandoned? History of Gunkanjima',description:'Hashima’s mine closed in January 1974 as Japan shifted from coal to oil. Read why residents left by April, explore the full story and compare visiting options.'},
  'island-of-the-dolls':{title:'Island of the Dolls, Mexico: Xochimilco’s Story & Legends',description:'Why do dolls hang from trees in Xochimilco? Explore the Island of the Dolls’ story, local legends and what to know before visiting from Mexico City.'},
  'deep-sleep':{title:'Deep Sleep Wales: Price, Rooms & What’s Included',description:'Plan Deep Sleep in Wales: compare the £399 cabin and £599 Grotto for up to two guests, see what each includes, and learn how the guided underground night works.'},
@@ -59,8 +59,8 @@ export const shortHistoryAnswers:Partial<Record<string, Pick<(typeof historyAnsw
   sources:historyAnswers.kuldhara.sources,
  },
  dhanushkodi:{
-  question:'What happened to Dhanushkodi in 1964?',
-  answer:'Dhanushkodi is called a ghost town because a cyclone devastated the old settlement in December 1964. The storm destroyed the railway that linked the town to Rameswaram, and the old town was never rebuilt as it had been. The ruined church still stands. The name refers to the old settlement; people still live and work along the surrounding coast.',
+  question:'Why is Dhanushkodi called a ghost town?',
+  answer:'A cyclone devastated Dhanushkodi in December 1964. The district administration says the settlement was washed away, and Southern Railway records that the railway line was destroyed and a passenger train was lost at sea. The ruined church and other remains belong to that former town; “ghost town” describes the old settlement, not the wider living coast. Dhanushkodi is about 18 km from Rameswaram and reachable by road.',
   sources:[{label:'Ramanathapuram District: Dhanushkodi',url:'https://ramanathapuram.nic.in/tourist-place/dhanushkodi/'},{label:'Directorate General of Lighthouses: Dhanushkodi',url:'https://dgll.nic.in/DGLL-light-house-location/about-chennai/dhanushkodi-lighthouse'},{label:'Southern Railway: Dhanushkodi railway history',url:'https://sr.indianrailways.gov.in/cris/uploads/files/1683617600181-MADURAI%20WORTH%20SEEING%20PLACES%20BOOK%202022.pdf'}],
  },
 };

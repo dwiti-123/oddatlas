@@ -587,3 +587,9 @@ Release validation — 29 October: Kuldhara feature bb795ae was pushed and merge
 - Separated history and trip-planning intent. Aligned the story headline and metadata with the 1964 cyclone, kept the sourced answer before the full story, and replaced duplicate travel panels with the existing guide link.
 - Kept the place and guide URLs, story, map, photography, and save interaction unchanged. The hero visit link still scrolls to the on-page guide teaser.
 - Production build and targeted lint passed. Checked the built page at 390 px and 1440 px, including metadata, canonical, structured data, photo, story expansion, and the link to the unchanged visitor guide.
+
+## Dhanushkodi story and search-intent update — 9 December 2026
+- Reworked the visible answer and full story to make the old rail-to-ferry route, the 1964 cyclone and present-day visitor context easier to understand and cite from the rendered article.
+- Kept the full-story presentation, map, hero image, page URL and separate visit-guide URL. Refined the search title and description around the ghost-town query and the distinctive lost-railway story.
+- Updated the editorial modified date, which flows into the generated sitemap XML. The sitemap remains a canonical URL and image inventory; the existing `/llms.txt` summary uses the revised location hook. Structured Article markup already carries the visible article headline, description, canonical page, place identity and cited source URLs.
+- Implementation notes: build and responsive preview pending because this checkout does not currently contain installed dependencies. Inspect the diff and confirm the generated sitemap entry before publication.
