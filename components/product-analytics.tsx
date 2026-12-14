@@ -9,11 +9,14 @@ const token = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 
 /**
- * Anonymous, cookieless product analytics.
+ * Anonymous, memory-only product analytics with PostHog GeoIP enrichment.
  *
- * PostHog's `always` mode uses a privacy-preserving server hash rather than
- * cookies/local storage. Replay, autocapture and person profiles stay off:
- * Odd Atlas measures journeys, not typed content or identities.
+ * Do not enable PostHog's `cookieless_mode: 'always'` here: that mode strips
+ * the request IP before GeoIP enrichment, so country properties are missing.
+ * `persistence: 'memory'` still avoids browser storage. PostHog uses the
+ * request IP to derive GeoIP properties; configure the project to discard
+ * client IP data after enrichment. Replay, autocapture and person profiles
+ * stay off: Odd Atlas measures journeys, not typed content or identities.
  */
 export function ProductAnalytics() {
  const pathname = usePathname();
@@ -27,7 +30,6 @@ export function ProductAnalytics() {
     posthog.init(token, {
      api_host: host,
      defaults: '2026-08-30',
-     cookieless_mode: 'always',
      autocapture: false,
      capture_pageview: false,
      capture_pageleave: false,
