@@ -21,7 +21,7 @@ import { LocationMap } from '@/components/location-map';
 import { PlaceDistinctiveFacts } from '@/components/place-distinctive-facts';
 import { palacioDeSalPost, skylodgePost, whichawayPost } from '@/lib/blog';
 import { findPlace, searchDetails } from '@/lib/places';
-import { allPlaceRoutes, categoryFor, placeImage, placeTitle, placeDescription, reviewedDate, siteUrl, locationWordCount, relatedPlaces, historyAnswers, shortHistoryAnswers } from '@/lib/discovery';
+import { allPlaceRoutes, categoryFor, placeImage, placeTitle, placeHeading, placeDescription, reviewedDate, siteUrl, locationWordCount, relatedPlaces, historyAnswers, shortHistoryAnswers } from '@/lib/discovery';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
@@ -37,7 +37,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
  const slug=(await params).slug; const added=findPlaceDraft(slug);
  if(added){
   const search=placeDayTrips[slug];
-  const title=`${search?.title??`${added.name}: ${added.hook}`} | Odd Atlas`;
+  const title=`${search?.title??added.searchTitle??`${added.name}: ${added.hook}`} | Odd Atlas`;
   const description=search?.description??added.intro;
   return {title:{absolute:title},description,alternates:{canonical:`/places/${added.slug}`},openGraph:{title,description,url:`/places/${added.slug}`,type:'article',...(added.image?{images:[{url:added.image,alt:added.imageAlt??`${added.name}, ${added.country}`}]}:{})}};}
  const p=findPlace(slug); if(!p)notFound();
@@ -69,7 +69,7 @@ export default async function PlacePage({params}:Props) {
   <div className={`detail-top wrap ${styles.opening}`}>
    <div className={`breadcrumb ${styles.crumb}`}><Link href="/">Home</Link> / <Link href={`/category/${category.slug}`}>{category.title}</Link> / {p.name}</div>
    <p className="eyebrow">{p.categoryName} · {p.region}, {p.country}</p>
-   <h1 className={`place-story-title ${styles.title}`}>{placeTitle(p)}</h1><p className="detail-intro">{p.hook}</p>
+   <h1 className={`place-story-title ${styles.title}`}>{placeHeading(p)}</h1><p className="detail-intro">{p.hook}</p>
    <dl className={styles.essentials} aria-label="Visit essentials">{placeEssentials(p).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
    <div className={styles.actions}><a className={styles.primary} href={`#${planId}`}>{(placeTripPlans[p.slug]?.kind??(p.stay?'stay':'visit'))==='stay'?'Plan a stay':'Plan a visit'} ↓</a>{p.longStory&&(p.slug==='dhanushkodi'?<StoryJump/>:<a href="#full-story-text">Read the story ↓</a>)}<SavePlace slug={p.slug} name={p.name}/></div>
   </div>

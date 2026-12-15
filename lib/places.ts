@@ -80,7 +80,7 @@ const collectionAdditions = [
 
 import imageProvenance from './image-provenance.json';
 
-export const categories = [{ id:'all',label:'All places' },{ id:'ghost',label:'Ghost towns & forgotten cities' },{ id:'mystery',label:'Mystery & haunted places' },{ id:'stays',label:'Extraordinary stays' }];
+export const categories = [{ id:'all',label:'All places' },{ id:'ghost',label:'Ghost towns & forgotten cities' },{ id:'mystery',label:'Mystery & haunted places' },{ id:'stays',label:'Extraordinary stays' },{id:'extreme',label:'Extreme adventures'}];
 const foundationPlaces = [
  { slug:'kolmanskop',name:'Kolmanskop',region:'Near Lüderitz',country:'Namibia',category:'ghost',categoryName:'Ghost towns & forgotten cities',stay:false,
  hook:'A former diamond town, with sand drifting through its empty rooms.', alt:'Sand-covered floors and peeling walls inside a house in Kolmanskop',storyTitle:'When the desert comes indoors',
