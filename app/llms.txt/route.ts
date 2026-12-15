@@ -1,5 +1,6 @@
 import { blogPosts } from '@/lib/blog';
 import { allPlaceRoutes, directoryCategories, placeTitle, siteUrl } from '@/lib/discovery';
+import {placeDrafts} from '@/lib/place-drafts';
 
 export const dynamic = 'force-static';
 
@@ -8,7 +9,7 @@ export function GET() {
  const text = [
   '# Odd Atlas',
   '',
-  '> An independent travel directory for discovering ghost towns, places with unusual histories and local legends, and extraordinary stays.',
+  '> An independent travel directory for discovering ghost towns, places with unusual histories and local legends, extraordinary stays, and extreme adventures.',
   '',
   'Place pages contain short introductions, full stories, source links and visiting information. Visiting guides cover researched travel logistics. Documented history and local folklore are distinguished in the articles. Prices, access conditions and check dates belong to each page; operator sources provide current booking details. Odd Atlas is not a tour operator.',
   '',
@@ -29,6 +30,7 @@ export function GET() {
   '',
   '## Place stories',
   ...allPlaceRoutes().map(place=>link(placeTitle(place),`/places/${place.slug}`,`${place.name}, ${place.country}. ${place.hook}`)),
+  ...placeDrafts.map(place=>link(place.name,`/places/${place.slug}`,`${place.name}, ${place.country}. ${place.hook}`)),
   '',
   '## Optional',
   link('Haunted places guide','/guides/haunted-places','An introduction to places known for legends and their historical context.'),
