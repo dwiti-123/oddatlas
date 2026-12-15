@@ -5,6 +5,7 @@ export const directoryCategories = [
   {slug:'ghost-towns', category:'ghost', title:'Ghost towns & forgotten cities', description:'Explore abandoned settlements through the people, industries and events behind their ruins. Compare places across countries, read their sourced histories, and check how visitor access works today.'},
   {slug:'haunted-places', category:'mystery', title:'Haunted & mysterious places', description:'Discover places known for unsettling stories, local legends and unusual histories. Each entry distinguishes documented events from folklore, with original sources and practical visiting context.'},
   {slug:'extraordinary-stays', category:'stays', title:'Extraordinary stays', description:'Find unusual places to spend a night: a mirrored treehouse, a cliffside capsule, an underground camp and more. Explore the setting and the journey involved before checking arrangements with the operator.'},
+  {slug:'extreme-adventures', category:'extreme', title:'Extreme adventures', description:'Explore carefully operated experiences that take you somewhere extraordinary, from inside a volcanic chamber to the edge of Victoria Falls. Check the operator’s conditions before planning a trip.'},
 ] as const;
 
 export const findCategory = (slug:string) => directoryCategories.find(c=>c.slug===slug);
@@ -12,14 +13,14 @@ export const categoryFor = (place:Place) => directoryCategories.find(c=>c.catego
 export const entriesFor = (slug:string) => places.filter(p=>p.category===findCategory(slug)?.category);
 export const placeImage = (place:Place) => `/images/${place.slug}-${place.country.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${place.imageKind==='illustration'?'concept-illustration':'location-photo'}.webp`;
 const searchCopy:Record<string,{title?:string;description:string}>={
- dhanushkodi:{title:'Dhanushkodi Ghost Town: The Lost Railway & What Remains',description:'Why is Dhanushkodi called a ghost town? Follow the railway and ferry route to Ceylon, learn what the 1964 cyclone destroyed, and see what visitors can reach from Rameswaram.'},
+ dhanushkodi:{title:'Dhanushkodi Ghost Town History: The 1964 Cyclone & Lost Railway',description:'Discover why Dhanushkodi became a ghost town after the 1964 cyclone. Explore its lost railway, surviving church and location near Rameswaram.'},
  hashima:{title:'Why Was Hashima Island Abandoned? History of Gunkanjima',description:'Hashima’s mine closed in January 1974 as Japan shifted from coal to oil. Read why residents left by April, explore the full story and compare visiting options.'},
  'island-of-the-dolls':{title:'Island of the Dolls, Mexico: Xochimilco’s Story & Legends',description:'Why do dolls hang from trees in Xochimilco? Explore the Island of the Dolls’ story, local legends and what to know before visiting from Mexico City.'},
  'deep-sleep':{title:'Deep Sleep Wales: Price, Rooms & What’s Included',description:'Plan Deep Sleep in Wales: compare the £399 cabin and £599 Grotto for up to two guests, see what each includes, and learn how the guided underground night works.'},
  skylodge:{title:'Skylodge Adventure Suites, Peru: A Cliffside Stay',description:'Sleep in a transparent capsule on a Sacred Valley cliff. Explore Skylodge Adventure Suites, the journey involved and where to check operator arrangements.'},
  mirrorcube:{title:'Mirrorcube at Treehotel, Sweden: The Mirrored Treehouse',description:'Explore the Mirrorcube at Treehotel in Harads, Sweden: its reflective forest setting, unusual design and official information for planning a stay.'},
  kayakoy:{description:'Explore Kayaköy ghost village near Fethiye, Türkiye: its hillside homes, history of displacement and practical information for visiting.'},
- kuldhara:{title:'Kuldhara Ghost Village, Jaisalmer: Why It Was Abandoned',description:'Why was Kuldhara abandoned? Explore the village near Jaisalmer, what research says about its departure, and how the famous curse story differs from the evidence.'},
+ kuldhara:{title:'Kuldhara Ghost Village, Jaisalmer: History & Visiting Guide',description:'Explore Kuldhara, an abandoned village near Jaisalmer, Rajasthan. Discover its history, curse legend, location and tips for visiting from Jaisalmer.'},
  kolmanskop:{description:'Explore Kolmanskop ghost town near Lüderitz, Namibia: its diamond history, sand-filled houses and tour and photography permits.'},
  'paris-catacombs':{description:'Why are there bones beneath Paris? Explore the Catacombs’ history, the official visitor route and the access conditions to check before going.'},
  'port-arthur':{description:'Explore Port Arthur in Tasmania: the former penal settlement’s history, its ghost-story tradition and official information about lantern-lit tours.'},
@@ -27,8 +28,9 @@ const searchCopy:Record<string,{title?:string;description:string}>={
  whichaway:{description:'Explore Whichaway Camp in Antarctica: heated sleeping pods in the Schirmacher Oasis, the expedition setting and official operator information.'},
  'palacio-de-sal':{description:'Explore Palacio de Sal near Uyuni, Bolivia: a hotel built from salt beside the salt flats, with its story and official information for planning a stay.'},
 };
-// One resolution path feeds the visible heading, metadata and structured data.
+// Search titles and visible headings can differ where an editorial heading is set.
 export const placeTitle = (place:Place) => searchCopy[place.slug]?.title ?? searchDetails[place.slug]?.title ?? place.discovery?.title ?? `${place.name}: Its Story in ${place.country}`;
+export const placeHeading = (place:Place) => place.slug==='kuldhara' ? 'Kuldhara Ghost Village, Jaisalmer: History & Legend' : place.slug==='dhanushkodi' ? 'Dhanushkodi Ghost Town: History of the 1964 Cyclone' : placeTitle(place);
 export const placeDescription = (place:Place) => searchCopy[place.slug]?.description ?? searchDetails[place.slug]?.description ?? place.hook;
 export const reviewedDate = (place:Place) => searchDetails[place.slug]?.reviewed;
 export const allPlaceRoutes = () => allPlaces;
