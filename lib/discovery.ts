@@ -13,7 +13,7 @@ export const categoryFor = (place:Place) => directoryCategories.find(c=>c.catego
 export const entriesFor = (slug:string) => places.filter(p=>p.category===findCategory(slug)?.category);
 export const placeImage = (place:Place) => `/images/${place.slug}-${place.country.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${place.imageKind==='illustration'?'concept-illustration':'location-photo'}.webp`;
 const searchCopy:Record<string,{title?:string;description:string}>={
- dhanushkodi:{title:'Dhanushkodi Ghost Town History: The 1964 Cyclone & Lost Railway',description:'Discover why Dhanushkodi became a ghost town after the 1964 cyclone. Explore its lost railway, surviving church and location near Rameswaram.'},
+ dhanushkodi:{title:'Why Is Dhanushkodi Called a Ghost Town? 1964 History',description:'Dhanushkodi’s old town was devastated by the 1964 cyclone and its railway destroyed. Read the sourced history, see what remains, and plan a visit from Rameswaram.'},
  hashima:{title:'Why Was Hashima Island Abandoned? History of Gunkanjima',description:'Hashima’s mine closed in January 1974 as Japan shifted from coal to oil. Read why residents left by April, explore the full story and compare visiting options.'},
  'island-of-the-dolls':{title:'Island of the Dolls, Mexico: Xochimilco’s Story & Legends',description:'Why do dolls hang from trees in Xochimilco? Explore the Island of the Dolls’ story, local legends and what to know before visiting from Mexico City.'},
  'deep-sleep':{title:'Deep Sleep Wales: Price, Rooms & What’s Included',description:'Plan Deep Sleep in Wales: compare the £399 cabin and £599 Grotto for up to two guests, see what each includes, and learn how the guided underground night works.'},
@@ -30,7 +30,7 @@ const searchCopy:Record<string,{title?:string;description:string}>={
 };
 // Search titles and visible headings can differ where an editorial heading is set.
 export const placeTitle = (place:Place) => searchCopy[place.slug]?.title ?? searchDetails[place.slug]?.title ?? place.discovery?.title ?? `${place.name}: Its Story in ${place.country}`;
-export const placeHeading = (place:Place) => place.slug==='kuldhara' ? 'Kuldhara Ghost Village, Jaisalmer: History & Legend' : place.slug==='dhanushkodi' ? 'Dhanushkodi Ghost Town: History of the 1964 Cyclone' : placeTitle(place);
+export const placeHeading = (place:Place) => place.slug==='kuldhara' ? 'Kuldhara Ghost Village, Jaisalmer: History & Legend' : place.slug==='dhanushkodi' ? 'Why Is Dhanushkodi Called a Ghost Town?' : placeTitle(place);
 export const placeDescription = (place:Place) => searchCopy[place.slug]?.description ?? searchDetails[place.slug]?.description ?? place.hook;
 export const reviewedDate = (place:Place) => searchDetails[place.slug]?.reviewed;
 export const allPlaceRoutes = () => allPlaces;

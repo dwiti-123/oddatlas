@@ -69,16 +69,18 @@ export default async function PlacePage({params}:Props) {
   <div className={`detail-top wrap ${styles.opening}`}>
    <div className={`breadcrumb ${styles.crumb}`}><Link href="/">Home</Link> / <Link href={`/category/${category.slug}`}>{category.title}</Link> / {p.name}</div>
    <p className="eyebrow">{p.categoryName} · {p.region}, {p.country}</p>
-   <h1 className={`place-story-title ${styles.title}`}>{placeHeading(p)}</h1><p className="detail-intro">{p.hook}</p>
+   <h1 className={`place-story-title ${styles.title}`}>{placeHeading(p)}</h1>
+   {historyFirst&&openingHistory&&<section className={`story-opening ${styles.answerBeforeImage}`} aria-labelledby="dhanushkodi-history-answer"><p className="eyebrow">The short answer</p><h2 id="dhanushkodi-history-answer">{openingHistory.question}</h2><p>{openingHistory.answer}</p><p className="source-context">Sources: {openingHistory.sources.map((source,index)=><span key={source.url}>{index>0?' · ':''}<a href={source.url}>{source.label}</a></span>)}</p></section>}
+   <p className="detail-intro">{p.hook}</p>
    <dl className={styles.essentials} aria-label="Visit essentials">{placeEssentials(p).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
    <div className={styles.actions}><a className={styles.primary} href={`#${planId}`}>{(placeTripPlans[p.slug]?.kind??(p.stay?'stay':'visit'))==='stay'?'Plan a stay':'Plan a visit'} ↓</a>{p.longStory&&(p.slug==='dhanushkodi'?<StoryJump/>:<a href="#full-story-text">Read the story ↓</a>)}<SavePlace slug={p.slug} name={p.name}/></div>
   </div>
   <figure className="wrap"><img src={placeImage(p)} alt={p.alt} width="1440" height="960" className="detail-photo" fetchPriority="high"/><figcaption className="photo-caption">{p.imageKind==='illustration'?'Illustration':'Photograph'}: {p.credit} · {p.photoDate}{p.imageKind==='photo'?` · ${p.license}`:''}</figcaption></figure>
   <div className={`detail-body wrap ${styles.body}`}><article>
-   <section id={p.slug==='hashima'?'why-hashima-was-abandoned':undefined} className={`story-opening ${styles.shortStory}`}><p className="eyebrow">The short story</p><h2>{openingHistory?.question??p.storyTitle}</h2>
+   {!historyFirst&&<section id={p.slug==='hashima'?'why-hashima-was-abandoned':undefined} className={`story-opening ${styles.shortStory}`}><p className="eyebrow">The short story</p><h2>{openingHistory?.question??p.storyTitle}</h2>
     <p>{openingHistory?.answer??p.story}</p>
     {openingHistory&&<p className="source-context">{p.slug==='hashima'?'History answer checked 15 November 2026. ':''}Sources: {openingHistory.sources.map((source,index)=><span key={source.url}>{index>0?' · ':''}<a href={source.url}>{source.label}</a></span>)}</p>}
-    {p.slug==='hashima'&&<p>{p.story}</p>}</section>
+    {p.slug==='hashima'&&<p>{p.story}</p>}</section>}
    {guide&&<section id={historyFirst?planId:undefined} className="guide-teaser place-guide-teaser" aria-labelledby="place-guide-heading"><div><p className="eyebrow">Plan the journey</p><h2 id="place-guide-heading">Planning a visit to {p.name}?</h2></div><div><p>{p.stay?'Check the practical stay details, timing and operator arrangements before booking.':historyFirst?'Use the trip guide for directions from Rameswaram and help choosing between the ruins, lighthouse and Arichalmunai.':'Check the route, timing and access details before you go.'}</p><Link className="text-link" href={guide.href}>{guide.label} ↗</Link></div></section>}
    {curatedPath&&<p><Link className="text-link" href={curatedPath}>{p.country==='India'?'Explore three unusual places in India':p.category==='ghost'?'Compare five ghost towns and their histories':'Compare five unusual stays'} ↗</Link></p>}
    {p.longStory&&<FullStory story={p.longStory} sources={p.sources} context={history&&p.slug!=='hashima'&&!openingHistory?<div className={styles.historyContext}><h3>{history.question}</h3><p>{history.answer}</p><p className="source-context">Sources: {history.sources.map((source,index)=><span key={source.url}>{index>0?' · ':''}<a href={source.url}>{source.label}</a></span>)}</p></div>:undefined}/>}

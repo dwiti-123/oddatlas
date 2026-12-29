@@ -12,6 +12,9 @@
 .actions a:not(.primary):hover { background: var(--secondary); }
 .opening .actions :global(.save-control) { margin-top: 0; }
 .opening .actions :global(.save-place) { padding-block: 9px; }
+.answerBeforeImage { max-width: 780px; margin: 0 auto 22px; padding-inline: 24px; }
+.answerBeforeImage h2 { font-size: var(--type-card); line-height: 1.3; margin: 0 0 12px; }
+.answerBeforeImage p:not(.eyebrow) { font-size: var(--type-body); line-height: 1.7; margin-bottom: 12px; }
 .body article .shortStory { margin-bottom: 24px; }
 .body article .shortStory p { margin-bottom: 20px; }
 .body article .plan { background: var(--muted); border-top: 2px solid var(--primary); padding: 24px; margin: 0 0 38px; scroll-margin-top: 24px; }
@@ -32,6 +35,7 @@
 @media(max-width:700px) {
  .opening .title { font-size: var(--type-section); line-height: 1.18; letter-spacing: -.7px; }
  .opening :global(.eyebrow) { margin-bottom: 10px; letter-spacing: 1px; }
+ .answerBeforeImage { padding-inline: 18px; }
  .essentials { gap: 10px; margin-top: 16px; }
  .essentials dd { font-size: var(--type-support); overflow-wrap: anywhere; }
  .actions { gap: 8px; }
