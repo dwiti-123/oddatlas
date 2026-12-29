@@ -5,10 +5,11 @@ import {findPlace} from '@/lib/places';
 import {placeImage,siteUrl} from '@/lib/discovery';
 import styles from '../how-to-visit-hashima-island/story.module.css';
 
-const title='Jaisalmer to Kuldhara: Distance, Transport & Visit Guide';
-const description='Plan Jaisalmer to Kuldhara: 17–18 km, driving directions, published taxi day-trip prices, return transport and a one-hour visit to the ruins.';
+const title='Jaisalmer to Kuldhara: Distance, Taxi & Return Trip Plan';
+const description='Kuldhara is about 17–18 km from Jaisalmer. Plan return transport, allow about an hour at the ruins, and see what the ₹1,600 multi-stop day trip includes.';
 const path='/blog/visiting-kuldhara-from-jaisalmer';
-const date='2026-10-28';
+const reviewedDate='2026-10-28';
+const modifiedDate='2026-12-29';
 const directions='https://www.google.com/maps/dir/?api=1&origin=Jaisalmer%2C%20Rajasthan%2C%20India&destination=Kuldhara%20Village%2C%20Rajasthan%2C%20India&travelmode=driving';
 const sources=[
  {name:'Rajasthan Tourism — Kuldhara location, protected site and taxi access',url:'https://www.tourism.rajasthan.gov.in/kuldhara.html'},
@@ -22,9 +23,9 @@ function Ref({number}:{number:number}){return <a className={styles.reference} hr
 export default function KuldharaGuide(){
  const place=findPlace('kuldhara')!;
  const image=placeImage(place);
- const structured={'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,dateModified:date,mainEntityOfPage:`${siteUrl}${path}`,image:`${siteUrl}${image}`,author:{'@type':'Organization',name:'Odd Atlas',url:siteUrl},publisher:{'@type':'Organization',name:'Odd Atlas',url:siteUrl},citation:sources.map(s=>s.url)};
+ const structured={'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,dateModified:modifiedDate,mainEntityOfPage:`${siteUrl}${path}`,image:`${siteUrl}${image}`,author:{'@type':'Organization',name:'Odd Atlas',url:siteUrl},publisher:{'@type':'Organization',name:'Odd Atlas',url:siteUrl},citation:sources.map(s=>s.url)};
  return <><Header/><main id="main" className={styles.page}>
- <header className={`${styles.opening} wrap`}><div className="breadcrumb"><Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / <Link href="/places/kuldhara">Kuldhara</Link> / Visiting guide</div><p className="eyebrow">The field journal / India</p><h1>{title}</h1><p className={styles.dek}>A short journey from Jaisalmer, with room to explore the sandstone lanes.</p><p className={styles.byline}>By Odd Atlas · Sources checked <time dateTime={date}>28 October 2026</time> · 4 min read</p></header>
+ <header className={`${styles.opening} wrap`}><div className="breadcrumb"><Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / <Link href="/places/kuldhara">Kuldhara</Link> / Visiting guide</div><p className="eyebrow">The field journal / India</p><h1>{title}</h1><p className={styles.dek}>A short journey from Jaisalmer, with room to explore the sandstone lanes.</p><p className={styles.byline}>By Odd Atlas · Sources checked <time dateTime={reviewedDate}>28 October 2026</time> · 4 min read</p></header>
  <section className={`${styles.essentials} wrap`} aria-labelledby="kuldhara-essentials"><h2 id="kuldhara-essentials">Before you go</h2><dl><div><dt>Distance & transport</dt><dd><strong>About 17–18 km from Jaisalmer.</strong> Arrange a taxi with a return pickup.</dd></div><div><dt>Time at the ruins</dt><dd><strong>Allow about one hour</strong>, our suggested visit length, plus travel and entry.</dd></div><div><dt>Published day-trip prices</dt><dd><strong>From ₹1,600 per vehicle</strong> for a multi-stop day trip including Kuldhara—not a Kuldhara-only return fare. <a href="#budget">See the package details ↓</a></dd></div></dl><p><a href={directions}>Get driving directions from Jaisalmer ↗</a> · <a href="#budget">Check transport prices ↓</a></p></section>
  <figure className={`${styles.figure} wrap`}><img src={image} alt={place.alt} width={1440} height={960} fetchPriority="high"/><figcaption className="photo-caption">Photograph by <a href={place.photoUrl}>{place.credit}</a> · <a href={place.licenseUrl}>{place.license}</a> · Cropped for display</figcaption></figure>
  <div className={styles.body}><article>

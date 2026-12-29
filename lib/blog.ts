@@ -29,12 +29,13 @@ export const palacioDeSalPost = {
 };
 
 export const blogPosts=[
+ {slug:'best-places-to-visit-2027',place:'derinkuyu-underground-city',country:'Around the world',title:'Best Places to Visit in 2027: 20 Unusual Places Worth the Trip',description:'Choose a 2027 trip by the experience you want: forgotten cities, unsettling history, extraordinary stays or a real adventure. Twenty distinctive places, with planning links.',reviewed:'2026-12-15',modified:'2026-12-15'},
  skylodgePost,
  whichawayPost,
  palacioDeSalPost,
  {slug:'visiting-dhanushkodi-from-rameswaram',place:'dhanushkodi',country:'India',title:'Rameswaram to Dhanushkodi: Route, Stops & Half-Day Plan',description:'Plan the road trip from Rameswaram to Dhanushkodi with separate directions for the old church ruins, lighthouse and Arichalmunai, plus a return-transport checklist.',reviewed:'2026-11-23',modified:'2026-11-23'},
  {slug:'how-to-visit-kayakoy-from-fethiye',place:'kayakoy',country:'Türkiye',title:'Kayaköy Ghost Village: Tickets and Buses from Fethiye',description:'Official Fethiye bus routes, the listed visitor ticket, opening-hour checks and a hillside visit plan.',reviewed:'2026-10-25',modified:'2026-10-25'},
- {slug:'visiting-kuldhara-from-jaisalmer',place:'kuldhara',country:'India',title:'Jaisalmer to Kuldhara: Distance, Transport & Visit Guide',description:'Distance, driving directions, published taxi day-trip prices and a one-hour visit plan.',reviewed:'2026-10-28',modified:'2026-10-28'},
+ {slug:'visiting-kuldhara-from-jaisalmer',place:'kuldhara',country:'India',title:'Jaisalmer to Kuldhara: Distance, Taxi & Return Trip Plan',description:'Kuldhara is about 17–18 km from Jaisalmer. Plan return transport, allow about an hour at the ruins, and see what the ₹1,600 multi-stop day trip includes.',reviewed:'2026-10-28',modified:'2026-12-29'},
  {slug:"deep-sleep-wales-underground-stay",place:"deep-sleep",country:"Wales",title:"Deep Sleep, Wales: Cost, Booking and the Underground Journey",description:"Cabin cost, included meals, minimum age, packing and the 17-hour guided underground experience.",reviewed:"2026-10-25",modified:"2026-10-25"},
  {slug:'how-to-visit-island-of-the-dolls',place:'island-of-the-dolls',country:'Mexico',title:'Island of the Dolls (Isla de las Muñecas): Boat Cost & How to Visit',description:'Plan the Xochimilco boat trip: compare Cuemanco and Puente de Urrutia, estimate the whole-boat cost and confirm you’re going to Don Julián’s island.',reviewed:'2026-11-23',modified:'2026-11-23'},
  {slug:'how-to-visit-hashima-island',place:'hashima',country:'Japan',title:'Hashima Island (Gunkanjima) Tour from Nagasaki: Cost & Booking',description:'Compare boat-tour costs, landing rules, check-in points and what to confirm before booking Gunkanjima.',reviewed:'2026-10-27',modified:'2026-11-02'},
